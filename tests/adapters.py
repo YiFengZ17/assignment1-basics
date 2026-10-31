@@ -8,6 +8,10 @@ import numpy.typing as npt
 import torch
 from jaxtyping import Bool, Float, Int
 from torch import Tensor
+from cs336_basics.BPE import train_bpe
+from cs336_basics.BPE import train_bpe_indexed
+from cs336_basics.tokenizer import Tokenizer
+from cs336_basics.linear import Linear
 
 
 def run_linear(
@@ -29,7 +33,9 @@ def run_linear(
         Float[Tensor, "... d_out"]: The transformed output of your linear module.
     """
 
-    raise NotImplementedError
+    layer = Linear(d_in,d_out,device=weights.device,dtype=weights.dtype)
+    layer.load_state_dict({"W":weights})
+    return layer(in_features)
 
 
 def run_embedding(
@@ -51,7 +57,10 @@ def run_embedding(
         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
     """
 
-    raise NotImplementedError
+    from cs336_basics.embedding import Embedding
+    layer = Embedding(vocab_size,d_model,device=weights.device,dtype=weights.dtype)
+    layer.load_state_dict({"vocab":weights})
+    return layer(token_ids)
 
 
 def run_swiglu(
@@ -83,7 +92,14 @@ def run_swiglu(
     # swiglu.w1.weight.data = w1_weight
     # swiglu.w2.weight.data = w2_weight
     # swiglu.w3.weight.data = w3_weight
-    raise NotImplementedError
+    from cs336_basics.swiglu import SwiGLU
+    swiglu = SwiGLU(d_model=d_model,d_ff=d_ff,device=w1_weight.device,dtype=w1_weight.dtype)
+    swiglu.load_state_dict({
+        "w1.W":w1_weight,
+        "w2.W":w2_weight,
+        "w3.W":w3_weight,
+    })
+    return swiglu(in_features)
 
 
 def run_scaled_dot_product_attention(
@@ -378,7 +394,10 @@ def run_rmsnorm(
         Float[Tensor,"... d_model"]: Tensor of with the same shape as `in_features` with the output of running
         RMSNorm of the `in_features`.
     """
-    raise NotImplementedError
+    from cs336_basics.rmsnorm import RMSnorm
+    layer = RMSnorm(d_model,eps,device=weights.device,dtype=weights.dtype)
+    layer.load_state_dict({"gain":weights})
+    return layer(in_features)
 
 
 def run_silu(in_features: Float[Tensor, " ..."]) -> Float[Tensor, " ..."]:
@@ -387,12 +406,14 @@ def run_silu(in_features: Float[Tensor, " ..."]) -> Float[Tensor, " ..."]:
 
     Args:
         in_features(Float[Tensor, "..."]): Input features to run SiLU on. Shape is arbitrary.
-
+    # in_features is a Tensor
     Returns:
         Float[Tensor,"..."]: of with the same shape as `in_features` with the output of applying
         SiLU to each element.
     """
-    raise NotImplementedError
+    from cs336_basics.silu import Silu
+    layer = Silu()
+    return layer(in_features)
 
 
 def run_get_batch(
@@ -559,7 +580,7 @@ def get_tokenizer(
     Returns:
         A BPE tokenizer that uses the provided vocab, merges, and special tokens.
     """
-    raise NotImplementedError
+    return Tokenizer(vocab, merges, special_tokens)
 
 
 def run_train_bpe(
@@ -589,4 +610,4 @@ def run_train_bpe(
                 representing that <token1> was merged with <token2>.
                 Merges are ordered by order of creation.
     """
-    raise NotImplementedError
+    return train_bpe_indexed(input_path, vocab_size, special_tokens)
