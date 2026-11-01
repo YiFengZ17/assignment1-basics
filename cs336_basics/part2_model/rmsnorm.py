@@ -3,6 +3,7 @@ class RMSnorm(torch.nn.Module):
     def __init__(self,d_model,eps=1e-5,device=None,dtype=None):
         super().__init__()
         self.eps = eps
+        # scale parameter
         gain = torch.ones(d_model, device=device,dtype=dtype)
         self.gain = torch.nn.Parameter(gain)
 
