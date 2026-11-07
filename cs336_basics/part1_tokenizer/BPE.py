@@ -15,7 +15,7 @@ def train_bpe(input_path, vocab_size, special_tokens):
 
     # split the text by special token
     if special_tokens:
-    # 较长的优先匹配，处理特殊词元互为前缀的情况
+    # 处理特殊词元互为前缀的情况
         ordered_tokens = sorted(special_tokens, key=len, reverse=True)
         special_pattern = "|".join(regex.escape(token) for token in ordered_tokens)
         parts = regex.split(special_pattern, text)
@@ -23,7 +23,7 @@ def train_bpe(input_path, vocab_size, special_tokens):
         parts = [text]
 
     # pretokenization
-    # 正则表达式在每个片段内部再粗略分单词、数字、标点和空白片段，为BPE划分边界
+    # 正则表达式在每个片段内部再粗略分单词、数字、标点和空白片段，为 BPE 划分边界
     PAT = r"""'(?:[sdmt]|ll|ve|re)| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+"""
     cnt = Counter()
     for part in parts:
