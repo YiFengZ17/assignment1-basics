@@ -11,7 +11,8 @@ from cs336_basics.part4_training_loop.checkpoint import (save_checkpoint,load_ch
 from cs336_basics.part4_training_loop.experiment_log import ExperimentLog
 
 # 实验产物放在作业仓库外；路径基于源码位置，不依赖当前工作目录。
-EXPERIMENT_DIR = Path(__file__).resolve().parents[3] / "a1-experiments"
+from cs336_basics.part4_training_loop.storage_paths import DATA_ROOT, RUN_ROOT
+EXPERIMENT_DIR = RUN_ROOT / "a1"
 
 
 def train(
@@ -94,13 +95,13 @@ def evaluation(model,dataset,batch_size,context_length,device,num_batches = 20):
 def parse_args():
     parser = argparse.ArgumentParser(description="训练 Transformer 语言模型")
 
-    parser.add_argument("--train-data", default=str(EXPERIMENT_DIR / "data/demo/train_tokens.npy"))
-    parser.add_argument("--val-data", default=str(EXPERIMENT_DIR / "data/demo/val_tokens.npy"))
+    parser.add_argument("--train-data", default=str(DATA_ROOT / "demo/v1/train_tokens.npy"))
+    parser.add_argument("--val-data", default=str(DATA_ROOT / "demo/v1/val_tokens.npy"))
     parser.add_argument("--num-steps", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--max-lr", type=float, default=3e-3)
     parser.add_argument("--device", default="cpu")
-    parser.add_argument("--checkpoint-dir", default=str(EXPERIMENT_DIR / "checkpoints"))
+    parser.add_argument("--checkpoint-dir", default=None, help="默认放在本次运行目录的 checkpoints/ 下")
     parser.add_argument("--resume", default=None)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--log-dir", default=None, help="新实验目录；默认在作业仓库外的 a1-experiments/logs 下创建")
@@ -137,7 +138,7 @@ if __name__ == "__main__":
     torch.set_num_threads(2)
 
     # 演示数据也保存在作业仓库外，避免运行脚本污染作业目录。
-    data_dir = EXPERIMENT_DIR / "data/demo"
+    data_dir = DATA_ROOT / "demo/v1"
     data_dir.mkdir(parents=True, exist_ok=True)
     train_path = data_dir / "train_tokens.npy"
     val_path = data_dir / "val_tokens.npy"
@@ -183,9 +184,16 @@ if __name__ == "__main__":
         )
         print(f"resumed: completed_steps={start_step}")
     # 每次启动单独保存配置。恢复训练时，旧日志保留，新日志记录本次运行。
-    log_dir = Path(args.log_dir) if args.log_dir else EXPERIMENT_DIR / "logs" / datetime.now().strftime("run_%Y%m%d_%H%M%S_%f")
+    log_dir = Path(args.log_dir) if args.log_dir else EXPERIMENT_DIR / "standalone" / datetime.now().strftime("run_%Y%m%d_%H%M%S_%f")
+    args.checkpoint_dir = args.checkpoint_dir or str(log_dir / "checkpoints")
+    if (log_dir/"config.json").exists() or (log_dir/"metrics.csv").exists():
+        raise FileExistsError(f"实验目录已有记录，请使用新目录：{log_dir}")
+    log_dir.mkdir(parents=True, exist_ok=True)
+    from cs336_basics.part4_training_loop.provenance import capture, sha256
     config = vars(args).copy()
     config.update({
+        "code_state": capture(Path(__file__).resolve().parents[3], log_dir),
+        "input_sha256": {"train_data": sha256(args.train_data), "val_data": sha256(args.val_data)},
         "log_dir": str(log_dir.resolve()),
         "train_data": str(Path(args.train_data).resolve()),
         "val_data": str(Path(args.val_data).resolve()),

@@ -85,14 +85,23 @@ if __name__ == "__main__":
 
     torch.manual_seed(0)
     torch.set_num_threads(2)
-    device = "cpu"
-
-    # 读取仓库外的实验产物，不依赖运行命令时的工作目录。
-    experiment_dir = Path(__file__).resolve().parents[3] / "a1-experiments"
+    import argparse
+    from cs336_basics.part4_training_loop.storage_paths import DATA_ROOT, RUN_ROOT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", type=Path, default=RUN_ROOT/"a1/legacy/checkpoints/tinystories_small/step_500.pt")
+    parser.add_argument("--tokenizer", type=Path, default=DATA_ROOT/"tinystories/processed/bpe1000-small-v1/tokenizer.json")
+    parser.add_argument("--config", type=Path, help="本次训练的 config.json；省略则使用原有小模型参数")
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--prompt", default="Once upon a time")
+    args = parser.parse_args()
+    device = args.device
+    config = json.loads(args.config.read_text()) if args.config else {}
+    if config.get("variant", "baseline") != "baseline":
+        parser.error("该入口仅支持 baseline；变体使用实验执行器保存的 samples")
 
     # 读取数据准备阶段保存的分词器。
     state = json.loads(
-        (experiment_dir / "data/tinystories_small/tokenizer.json").read_text(
+        args.tokenizer.read_text(
             encoding="utf-8"
         )
     )
@@ -111,24 +120,24 @@ if __name__ == "__main__":
     # 必须与训练检查点时的模型配置一致。
     model = TransformerLM(
         vocab_size=len(tokenizer.vocab),
-        context_length=64,
-        d_model=64,
-        num_layers=2,
-        num_heads=4,
-        d_ff=192,
-        rope_theta=10000,
+        context_length=config.get("context_length", 64),
+        d_model=config.get("d_model", 64),
+        num_layers=config.get("num_layers", 2),
+        num_heads=config.get("num_heads", 4),
+        d_ff=config.get("d_ff", 192),
+        rope_theta=config.get("rope_theta", 10000),
         device=device,
     )
 
     checkpoint = torch.load(
-        experiment_dir / "checkpoints/tinystories_small/step_500.pt",
+        args.checkpoint,
         map_location=device,
         weights_only=True,
     )
     model.load_state_dict(checkpoint["model"])
 
     # 将提示文字转换成模型接收的编号。
-    prompt_text = "Once upon a time"
+    prompt_text = args.prompt
     prompt_ids = torch.tensor(
         [tokenizer.encode(prompt_text)],
         dtype=torch.long,
@@ -143,7 +152,7 @@ if __name__ == "__main__":
         model=model,
         token_ids=prompt_ids,
         max_new_tokens=100,
-        context_length=64,
+        context_length=config.get("context_length", 64),
         temperature=0.8,
         eos_token_id=eos_token_id,
         top_p=0.9,

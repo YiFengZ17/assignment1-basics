@@ -10,8 +10,13 @@ from cs336_basics.part1_tokenizer.tokenizer import Tokenizer
 def main():
     # 数据和分词器产物统一放到作业仓库外。
     assignment_dir = Path(__file__).resolve().parents[2]
-    data_dir = assignment_dir.parent / "a1-experiments/data/tinystories_small"
-    data_dir.mkdir(parents=True, exist_ok=True)
+    from cs336_basics.part4_training_loop.storage_paths import DATA_ROOT
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=DATA_ROOT / "tinystories/processed/bpe1000-small-v1")
+    args = parser.parse_args()
+    data_dir = args.output
+    data_dir.mkdir(parents=True, exist_ok=False)
 
     source = assignment_dir / "tests/fixtures/tinystories_sample_5M.txt"
     text = source.read_text(encoding="utf-8")
