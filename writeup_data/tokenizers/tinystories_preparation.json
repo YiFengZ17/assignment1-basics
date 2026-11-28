@@ -1,0 +1,56 @@
+{
+  "requested_vocab_size": 10000,
+  "actual_vocab_size": 10000,
+  "bpe_seconds": 547.8689595729993,
+  "bpe_peak_rss_bytes": 11437596672,
+  "bpe_profile_enabled": true,
+  "longest_tokens": [
+    "b' accomplishment'",
+    "b' disappointment'",
+    "b' responsibility'",
+    "b' uncomfortable'",
+    "b' compassionate'",
+    "b' understanding'",
+    "b' neighbourhood'",
+    "b' Unfortunately'",
+    "b' determination'",
+    "b' encouragement'"
+  ],
+  "train_text": "/home/zyf/datasets/CS336/tinystories/raw/TinyStoriesV2-GPT4-train.txt",
+  "val_text": "/home/zyf/datasets/CS336/tinystories/raw/TinyStoriesV2-GPT4-valid.txt",
+  "train_tokens": 540796778,
+  "train_encoding_seconds": 770.334096767001,
+  "train_bytes_per_token": 4.11939059666513,
+  "train_encoding_bytes_per_second": 2891931.139163657,
+  "val_tokens": 5461210,
+  "val_encoding_seconds": 7.869294574997184,
+  "val_bytes_per_token": 4.120442356181139,
+  "val_encoding_bytes_per_second": 2859544.878583739,
+  "source_sha256": {
+    "/home/zyf/datasets/CS336/tinystories/raw/TinyStoriesV2-GPT4-train.txt": "6418d412de72888f52b5142c761ac21a582f7d1166f0bfbdb5f03ccfdec90443",
+    "/home/zyf/datasets/CS336/tinystories/raw/TinyStoriesV2-GPT4-valid.txt": "6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d"
+  },
+  "files": {
+    "val_tokens.npy": {
+      "bytes": 10922548,
+      "sha256": "c08f9c066f92c707d257fe0a00fdf55392021e2581415e72cf041cdc5a35f733"
+    },
+    "train_tokens.npy": {
+      "bytes": 1081593684,
+      "sha256": "23e67d5751b803549b0448b8d118cbfe1120d778c39739ee602069bd74b32bd8"
+    },
+    "tokenizer.json": {
+      "bytes": 704279,
+      "sha256": "5d9c41c9eddd2de66f695451c11b265407bca5e9a30ba32db83f00038117bbdc"
+    },
+    "bpe_profile.txt": {
+      "bytes": 3319,
+      "sha256": "1f676de377a8643ee8b035c255453604e081b019772cb4bb6ec262ebaf141307"
+    },
+    "bpe_profile.pstats": {
+      "bytes": 26359,
+      "sha256": "cdc8b5a606e22148e45c5dd82d77d4b13de1fa2ca2a48fced70659e8321064ac"
+    }
+  },
+  "total_seconds": 1334.4940318650006
+}

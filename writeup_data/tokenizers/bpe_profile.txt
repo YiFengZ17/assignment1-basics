@@ -1,0 +1,38 @@
+         478065016 function calls (478064890 primitive calls) in 546.588 seconds
+
+   Ordered by: cumulative time
+   List reduced from 186 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1   14.320   14.320  546.587  546.587 /home/zyf/projects/CS336/assignment1-basics/cs336_basics/part1_tokenizer/BPE.py:81(train_bpe_indexed)
+  2717700    3.379    0.000  299.032    0.000 /home/zyf/envs/gpt2-lora-cu130/lib/python3.13/site-packages/regex/_main.py:341(findall)
+  2717700  250.841    0.000  250.841    0.000 {method 'findall' of '_regex.Pattern' objects}
+9745/9744   85.112    0.009  148.329    0.015 {built-in method builtins.max}
+  3333195    2.521    0.000   68.503    0.000 /home/zyf/envs/gpt2-lora-cu130/lib/python3.13/collections/__init__.py:676(update)
+369218707   63.217    0.000   63.217    0.000 /home/zyf/projects/CS336/assignment1-basics/cs336_basics/part1_tokenizer/BPE.py:124(<lambda>)
+  3333193   61.729    0.000   61.729    0.000 {built-in method _collections._count_elements}
+  2717701   12.022    0.000   44.814    0.000 /home/zyf/envs/gpt2-lora-cu130/lib/python3.13/site-packages/regex/_main.py:460(_compile)
+  5435561    9.779    0.000   26.339    0.000 /home/zyf/envs/gpt2-lora-cu130/lib/python3.13/enum.py:1609(__and__)
+ 16306709    7.500    0.000   11.938    0.000 /home/zyf/envs/gpt2-lora-cu130/lib/python3.13/enum.py:1591(_get_value)
+ 33228842    6.859    0.000    9.097    0.000 {built-in method builtins.isinstance}
+        1    2.521    2.521    8.824    8.824 {method 'read' of '_io.TextIOWrapper' objects}
+        1    0.000    0.000    6.302    6.302 <frozen codecs>:322(decode)
+        1    6.302    6.302    6.302    6.302 {built-in method _codecs.utf_8_decode}
+        1    0.000    0.000    4.918    4.918 /home/zyf/envs/gpt2-lora-cu130/lib/python3.13/site-packages/regex/_main.py:324(split)
+        1    4.917    4.917    4.917    4.917 {method 'split' of '_regex.Pattern' objects}
+  5435571    2.805    0.000    4.623    0.000 /home/zyf/envs/gpt2-lora-cu130/lib/python3.13/enum.py:696(__call__)
+  2717701    2.259    0.000    3.298    0.000 <frozen importlib._bootstrap>:1398(_handle_fromlist)
+  3333193    1.140    0.000    2.238    0.000 <frozen abc>:117(__instancecheck__)
+  2717701    2.228    0.000    2.228    0.000 /home/zyf/envs/gpt2-lora-cu130/lib/python3.13/site-packages/regex/_main.py:482(complain_unused_args)
+   615495    0.642    0.000    2.156    0.000 /home/zyf/envs/gpt2-lora-cu130/lib/python3.13/collections/__init__.py:602(__init__)
+  5435571    1.818    0.000    1.818    0.000 /home/zyf/envs/gpt2-lora-cu130/lib/python3.13/enum.py:1158(__new__)
+  3333193    1.098    0.000    1.098    0.000 {built-in method _abc._abc_instancecheck}
+  2717752    0.923    0.000    0.923    0.000 {method 'get' of 'dict' objects}
+  2717703    0.634    0.000    0.634    0.000 {built-in method builtins.hasattr}
+  3016496    0.408    0.000    0.408    0.000 {built-in method builtins.len}
+  1444640    0.382    0.000    0.382    0.000 {method 'setdefault' of 'dict' objects}
+  1351526    0.352    0.000    0.352    0.000 {method 'remove' of 'set' objects}
+  1444660    0.336    0.000    0.336    0.000 {method 'add' of 'set' objects}
+  1489426    0.295    0.000    0.295    0.000 {method 'append' of 'list' objects}
+
+

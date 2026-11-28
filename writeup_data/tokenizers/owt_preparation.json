@@ -1,0 +1,48 @@
+{
+  "requested_vocab_size": 32000,
+  "actual_vocab_size": 32000,
+  "bpe_seconds": 26224.522058125,
+  "bpe_peak_rss_bytes": 106479108096,
+  "bpe_profile_enabled": false,
+  "longest_tokens": [
+    "b'\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82'",
+    "b'----------------------------------------------------------------'",
+    "b'\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94'",
+    "b'--------------------------------'",
+    "b'________________________________'",
+    "b'\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82\\xc3\\x83\\xc3\\x82'",
+    "b'================================'",
+    "b'................................'",
+    "b'********************************'",
+    "b'\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94\\xe2\\x80\\x94'"
+  ],
+  "train_text": "/home/zyf/datasets/CS336/owt/raw/owt_train.txt",
+  "val_text": "/home/zyf/datasets/CS336/owt/raw/owt_valid.txt",
+  "train_tokens": 2727120452,
+  "train_encoding_seconds": 5956.824839430999,
+  "train_bytes_per_token": 4.37109811202428,
+  "train_encoding_bytes_per_second": 2001151.8519216115,
+  "val_tokens": 66401098,
+  "val_encoding_seconds": 144.6768191709998,
+  "val_bytes_per_token": 4.367378879789006,
+  "val_encoding_bytes_per_second": 2004459.0049857115,
+  "source_sha256": {
+    "/home/zyf/datasets/CS336/owt/raw/owt_train.txt": "bbeb7f291a981ecfd5cf44b84d0f654b9e96c53dff99f2556b7d2cccaf8c1918",
+    "/home/zyf/datasets/CS336/owt/raw/owt_valid.txt": "2406f278e71829d273b315e9b403285baea7022b26a96d2728dd8b776ea40660"
+  },
+  "files": {
+    "val_tokens.npy": {
+      "bytes": 132802324,
+      "sha256": "790608f76176937b62205e24b718d3d19d3f5a738ea7fa3506b4c759e16ce5b9"
+    },
+    "train_tokens.npy": {
+      "bytes": 5454241032,
+      "sha256": "ab123bfe39a53c4e9ebea072426b1ee14a970dc5e0251ebda838e1de698f39b0"
+    },
+    "tokenizer.json": {
+      "bytes": 2441071,
+      "sha256": "6dc67cdc9605e9713abd41d6822e3fd75e57404c4dc2b9c6f499c1f0355631a4"
+    }
+  },
+  "total_seconds": 32374.410498246998
+}
